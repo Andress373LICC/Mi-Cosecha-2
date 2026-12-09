@@ -7,6 +7,14 @@
   const entrada = (etiqueta, valor, alCambiar, extra) => h('input', Object.assign({ type: 'number', min: '0', step: '0.01', value: valor || '', 'aria-label': etiqueta, onchange: alCambiar }, extra));
   const opciones = (lista, actual) => lista.map(([v, t]) => h('option', { value: v, selected: v === actual }, t));
 
+  const abiertos = new Set(); // recuerda qué listas están desplegadas al volver a pintar
+  const desplegable = (clave, titulo, ...hijos) => h('details', { open: abiertos.has(clave), ontoggle: e => { if (e.target.open) abiertos.add(clave); else abiertos.delete(clave); } }, h('summary', {}, titulo), ...hijos);
+  const quitar = (etiqueta, fn) => h('button', { class: 'btn suave chico', 'aria-label': etiqueta, onclick: fn }, 'Quitar');
+  const listaAbonos = s => s.abonos.length ? desplegable('ab' + s.id, 'Abonos (' + s.abonos.length + ')', h('ul', { class: 'historial' },
+    s.abonos.map((a, i) => h('li', {}, fecha(a.fecha) + ': ' + L(a.monto), quitar('Quitar el abono de ' + L(a.monto) + ' del ' + fecha(a.fecha), () => guardar(() => { s.abonos.splice(i, 1); })))).reverse())) : null;
+  const historialSemanas = d => d.semanas.length ? desplegable('semanas', 'Semanas registradas (' + d.semanas.length + ')', h('ul', { class: 'historial' },
+    d.semanas.map((w, i) => h('li', {}, fecha(w.inicio) + ': ' + L(w.ingreso), quitar('Quitar la semana del ' + fecha(w.inicio), () => guardar(() => { d.semanas.splice(i, 1); })))).reverse())) : null;
+
   const diaEn = (a, m, d) => new Date(a, m, Math.min(d, new Date(a, m + 1, 0).getDate()));
   // Ciclo mensual de un servicio: la cajita cuenta lo abonado después del pago anterior y hasta el próximo pago.
   function ciclo(dia) {
@@ -35,7 +43,8 @@
       sem ? h('div', { class: 'rejilla' }, dato('Ingreso', sem.ingreso), dato('Abonado a servicios', abServ), dato('Repartido', repartido), dato(libre < 0 ? 'Te pasaste por' : 'Sin asignar', Math.abs(libre), libre < 0)) : null,
       sem ? h('div', { class: 'fila' }, campo('Corregir el ingreso de esta semana', entrada('Corregir ingreso', sem.ingreso, e => guardar(() => { sem.ingreso = num(e.target.value); })))) : null,
       h('div', { class: 'fila' }, campo(sem ? 'Cobré de nuevo' : 'Ingreso de esta semana', nuevo),
-        h('button', { class: 'btn', onclick: () => { const v = num(nuevo.value); if (v) guardar(() => d.semanas.push({ id: id(), inicio: hoy(), ingreso: v })); } }, sem ? 'Empezar semana nueva' : 'Empezar mi primera semana')));
+        h('button', { class: 'btn', onclick: () => { const v = num(nuevo.value); if (v) guardar(() => d.semanas.push({ id: id(), inicio: hoy(), ingreso: v })); } }, sem ? 'Empezar semana nueva' : 'Empezar mi primera semana')),
+      historialSemanas(d));
   }
 
   function tarjetaServicios(d) {
@@ -51,7 +60,8 @@
           campo('Apartar por', h('select', { 'aria-label': 'Frecuencia de ahorro de ' + s.nombre, onchange: ev => guardar(() => { s.frecuencia = ev.target.value; }) }, opciones([['semana', 'Semana'], ['dia', 'Día']], s.frecuencia)))),
         h('div', { class: 'fila' }, campo('Abonar hoy', ab),
           h('button', { class: 'btn', onclick: () => { const v = num(ab.value); if (v) guardar(() => s.abonos.push({ fecha: hoy(), monto: v })); } }, 'Abonar'),
-          h('button', { class: 'btn suave', onclick: () => { if (confirm('¿Quitar ' + s.nombre + '?')) guardar(() => { d.servicios = d.servicios.filter(x => x !== s); }); } }, 'Quitar')));
+          h('button', { class: 'btn suave', onclick: () => { if (confirm('¿Quitar ' + s.nombre + '?')) guardar(() => { d.servicios = d.servicios.filter(x => x !== s); }); } }, 'Quitar')),
+          listaAbonos(s));
     });
     const nombre = h('input', { 'aria-label': 'Nombre del servicio nuevo', placeholder: 'Ej. Alquiler', maxlength: '40' });
     return h('div', { class: 'tarjeta' }, h('h2', {}, 'Servicios'), h('p', { class: 'nota' }, 'Se pagan una vez al mes. Aparta un poco cada día o cada semana hasta llegar al monto.'), lista,

@@ -21,6 +21,10 @@
   mostrarVista();
   pintarSaludo();
 
+  document.getElementById('btnBorrar').addEventListener('click', () => {
+    if (confirm('¿Borrar TODOS tus datos (ingresos, servicios, abonos, categorías y el nombre de tu familia)? Esto no se puede deshacer.')) { Datos.borrarTodo(); location.reload(); }
+  });
+
   if (!Datos.leer().familia) {
     const dlg = document.getElementById('dlgFamilia');
     const campo = document.getElementById('nombreFamilia');

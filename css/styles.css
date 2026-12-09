@@ -72,3 +72,14 @@ input,select{font:inherit;padding:.5rem .6rem;border:2px solid #e3d3ad;border-ra
 .esp.llena{filter:none}
 .nota{color:#6b5a3e;font-size:.92rem}
 .alerta{display:inline-block;padding:.4rem .8rem;background:#fbe3a8;border-radius:.8rem .3rem .8rem .3rem}
+
+/* Menú lateral que se queda fijo al bajar la página */
+:root{--alto-cab:5rem}
+.cabecera{height:var(--alto-cab)}
+.menu{position:sticky;top:var(--alto-cab);align-self:start;height:calc(100vh - var(--alto-cab));overflow-y:auto}
+@media (max-width:760px){.menu{position:fixed;top:auto;align-self:auto;height:auto;overflow:visible}}
+.historial{list-style:none;margin:.4rem 0;padding:0}
+.historial li{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:.25rem 0}
+.btn.chico{padding:.25rem .7rem;font-size:.85rem}
+summary{cursor:pointer;font-weight:700}
+.pie{padding:1.2rem 1rem 5rem;text-align:center}

@@ -44,6 +44,8 @@ const Datos = (() => {
 
   function cambiar(fn) { const d = leer(); fn(d); guardar(); return d; }
 
+  function borrarTodo() { memoria = vacio(); if (disponible) localStorage.removeItem(CLAVE); }
+
   function exportar() { return JSON.stringify(leer(), null, 2); }
 
   function importar(texto) {
@@ -55,6 +57,6 @@ const Datos = (() => {
     return { ok: true };
   }
 
-  return { leer, cambiar, exportar, importar, VERSION, get disponible() { return disponible; } };
+  return { leer, cambiar, borrarTodo, exportar, importar, VERSION, get disponible() { return disponible; } };
 })();
 if (typeof module !== 'undefined') module.exports = Datos;
