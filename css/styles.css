@@ -1,0 +1,55 @@
+:root{--ladrillo:#b5502f;--verde:#2f4a32;--marino:#1f2a5a;--crema:#f7efdd;--papel:#fffaf0;--dorado:#d9a83a;--cielo:#3db3e5;--tinta:#2a2118}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--crema);color:var(--tinta);font:1rem/1.55 "Nunito",system-ui,sans-serif}
+h1,h2{font-family:"Lora",Georgia,serif;line-height:1.2;margin:0 0 .6rem}
+a,button{font-family:inherit}
+:focus-visible{outline:4px solid var(--dorado);outline-offset:3px}
+
+.cabecera{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1rem;padding:.5rem 1rem .7rem;background:var(--papel)}
+.cabecera::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--ladrillo) 0 14px,var(--dorado) 14px 20px,var(--marino) 20px 34px,var(--verde) 34px 48px)}
+.logo{width:3.6rem;height:3.6rem;border-radius:50%;object-fit:cover}
+.marca{font-size:1.7rem;color:var(--ladrillo);margin:0}
+.saludo{margin:0 0 0 auto;font-weight:700;color:var(--marino);text-align:right}
+.aviso{margin:0;padding:.6rem 1rem;background:var(--ladrillo);color:#fff;font-weight:700}
+
+.marco{display:grid;grid-template-columns:15rem 1fr;min-height:calc(100vh - 5rem)}
+.menu{display:flex;flex-direction:column;gap:.5rem;padding:1.2rem .8rem;background:var(--verde) repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,255,255,.05) 14px 16px)}
+.menu a{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;color:#fff;text-decoration:none;font-weight:700;border-radius:1.2rem .4rem 1.2rem .4rem;transition:background .2s,transform .2s}
+.menu a:hover{background:rgba(255,255,255,.14)}
+.menu a.activa{background:var(--marino);border-radius:1.6rem .4rem 1.6rem .4rem;box-shadow:inset -6px 0 0 var(--dorado)}
+.menu a span{font-size:1.4rem}
+
+.contenido{padding:1.5rem;max-width:62rem}
+.tarjeta{background:var(--papel);border:2px solid #e3d3ad;border-radius:2rem .6rem 2rem .6rem;padding:1.3rem 1.5rem;box-shadow:0 4px 0 #e3d3ad}
+.tarjeta p{max-width:60ch}
+.paisaje{display:block;width:100%;height:auto;margin:-.3rem 0 1rem;border-radius:1.4rem .4rem 1.4rem .4rem;background:linear-gradient(#fbe3a8,#f6efdd)}
+.mece{transform-box:fill-box;transform-origin:50% 100%;animation:mecer 5s ease-in-out infinite}
+.m2{animation-delay:-1.6s}.m3{animation-delay:-3.2s}
+@keyframes mecer{50%{transform:rotate(4deg)}}
+
+.fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:20;width:3.8rem;height:3.8rem;border:0;border-radius:60% 40% 55% 45%;background:var(--ladrillo);font-size:1.7rem;cursor:pointer;box-shadow:0 4px 0 #7d3219}
+.calc{position:fixed;right:1.2rem;bottom:6rem;z-index:20;width:17rem;padding:.8rem;background:var(--marino);border-radius:1.6rem .5rem 1.6rem .5rem;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.calc[hidden]{display:none}
+.calc-pantalla{display:block;min-height:3rem;margin-bottom:.6rem;padding:.4rem .8rem;background:#f2ead0;border-radius:.8rem;text-align:right;font-size:1.5rem;font-weight:700;overflow-wrap:anywhere}
+.calc-teclas{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.calc-teclas button{min-height:2.8rem;border:0;border-radius:.9rem;background:var(--papel);font-size:1.2rem;font-weight:700;cursor:pointer}
+.calc-teclas .op{background:var(--dorado)}.calc-teclas .especial{background:#e3d3ad}
+.calc-teclas .igual{background:var(--verde);color:#fff;grid-row:span 2}.calc-teclas .cero{grid-column:span 2}
+
+.dialogo{border:0;border-radius:2rem .6rem 2rem .6rem;padding:1.6rem;background:var(--papel);max-width:24rem;width:90%}
+.dialogo::backdrop{background:rgba(31,42,90,.6)}
+.dialogo label{display:block;margin:.4rem 0}
+.dialogo input{width:100%;padding:.7rem;border:2px solid #e3d3ad;border-radius:.8rem;font:inherit}
+.principal{margin-top:1rem;width:100%;padding:.8rem;border:0;border-radius:1.2rem .4rem 1.2rem .4rem;background:var(--verde);color:#fff;font-weight:700;font-size:1.05rem;cursor:pointer}
+
+@media (max-width:760px){
+  .marco{grid-template-columns:1fr;padding-bottom:4.8rem}
+  .menu{position:fixed;left:0;right:0;bottom:0;z-index:10;flex-direction:row;justify-content:space-around;padding:.4rem;gap:.2rem}
+  .menu a{flex-direction:column;gap:0;padding:.3rem .4rem;font-size:.72rem;border-radius:.8rem}
+  .menu a span{font-size:1.3rem}
+  .marca{font-size:1.25rem}.saludo{font-size:.85rem}.logo{width:2.8rem;height:2.8rem}
+  .fab{bottom:5.6rem}.calc{bottom:10rem;right:.6rem}
+}
+@media (min-width:1600px){html{font-size:125%}.contenido{max-width:80rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

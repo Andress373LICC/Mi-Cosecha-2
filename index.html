@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Cosecha</title>
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="espiga" viewBox="-20 -90 40 90">
+    <path d="M0 0V-70" stroke="#b8862b" stroke-width="3" fill="none"/>
+    <g fill="#d9a83a">
+      <ellipse cx="-8" cy="-30" rx="4" ry="9" transform="rotate(-30 -8 -30)"/><ellipse cx="8" cy="-30" rx="4" ry="9" transform="rotate(30 8 -30)"/>
+      <ellipse cx="-8" cy="-46" rx="4" ry="9" transform="rotate(-30 -8 -46)"/><ellipse cx="8" cy="-46" rx="4" ry="9" transform="rotate(30 8 -46)"/>
+      <ellipse cx="-7" cy="-62" rx="3.5" ry="8" transform="rotate(-28 -7 -62)"/><ellipse cx="7" cy="-62" rx="3.5" ry="8" transform="rotate(28 7 -62)"/>
+      <ellipse cx="0" cy="-78" rx="3.5" ry="9"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="cabecera">
+  <img class="logo" src="assets/logo.jpg" alt="Logo de Mi Cosecha">
+  <h1 class="marca">Mi Cosecha</h1>
+  <p id="saludo" class="saludo"></p>
+</header>
+<p id="aviso" class="aviso" hidden>Este navegador no permite guardar datos. Lo que registres se perderá al cerrar la página.</p>
+
+<div class="marco">
+  <nav class="menu" aria-label="Secciones">
+    <a href="#inicio" data-tab="inicio"><span aria-hidden="true">🏡</span>Inicio</a>
+    <a href="#movimientos" data-tab="movimientos"><span aria-hidden="true">🧺</span>Movimientos</a>
+    <a href="#presupuesto" data-tab="presupuesto"><span aria-hidden="true">🧾</span>Presupuesto</a>
+    <a href="#metas" data-tab="metas"><span aria-hidden="true">🎯</span>Metas</a>
+    <a href="#deudas" data-tab="deudas"><span aria-hidden="true">⚖️</span>Deudas</a>
+  </nav>
+
+  <main class="contenido">
+    <section id="inicio" class="vista" hidden>
+      <div class="tarjeta paisaje-tarjeta">
+        <svg class="paisaje" viewBox="0 0 600 150" role="img" aria-label="Montañas y espigas al amanecer">
+          <circle class="sol" cx="470" cy="62" r="30" fill="#f2c14e"/>
+          <path d="M0 150V92L90 42l70 50 80-62 90 72 70-42 100 62v36z" fill="#3f6a4a"/>
+          <path d="M0 150V112l120-30 110 30 120-25 250 25v38z" fill="#2f4a32"/>
+          <use class="mece" href="#espiga" x="40" y="60" width="40" height="90"/>
+          <use class="mece m2" href="#espiga" x="82" y="70" width="34" height="80"/>
+          <use class="mece m3" href="#espiga" x="520" y="64" width="40" height="90"/>
+        </svg>
+        <h2>Tu cosecha empieza aquí</h2>
+        <p>La base del sitio ya está lista. En las próximas etapas llegan el resumen de tu salud financiera, las alertas y los versículos.</p>
+      </div>
+    </section>
+    <section id="movimientos" class="vista" hidden><div class="tarjeta"><h2>Movimientos</h2><p>Aquí registrarás tus ingresos variables y tus gastos diarios. Llega en la etapa 3.</p></div></section>
+    <section id="presupuesto" class="vista" hidden><div class="tarjeta"><h2>Presupuesto</h2><p>Aquí pondrás tu ingreso fijo y repartirás servicios, compras y fidelidad. Llega en la etapa 2.</p></div></section>
+    <section id="metas" class="vista" hidden><div class="tarjeta"><h2>Metas</h2><p>Aquí crearás tus metas de ahorro y las verás crecer. Llega en la etapa 4.</p></div></section>
+    <section id="deudas" class="vista" hidden><div class="tarjeta"><h2>Deudas</h2><p>Aquí llevarás tus deudas y los cobros a quienes te deben. Llega en la etapa 4.</p></div></section>
+  </main>
+</div>
+
+<button id="btnCalc" class="fab" aria-expanded="false" aria-controls="calc" aria-label="Abrir calculadora">🧮</button>
+<div id="calc" class="calc" role="dialog" aria-label="Calculadora" hidden>
+  <output id="calcPantalla" class="calc-pantalla" aria-live="polite">0</output>
+  <div class="calc-teclas">
+    <button data-t="C" class="especial">C</button><button data-t="⌫" class="especial" aria-label="Borrar">⌫</button><button data-t="÷" class="op">÷</button><button data-t="×" class="op">×</button>
+    <button data-t="7">7</button><button data-t="8">8</button><button data-t="9">9</button><button data-t="−" class="op">−</button>
+    <button data-t="4">4</button><button data-t="5">5</button><button data-t="6">6</button><button data-t="+" class="op">+</button>
+    <button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="=" class="igual">=</button>
+    <button data-t="0" class="cero">0</button><button data-t=".">.</button>
+  </div>
+</div>
+
+<dialog id="dlgFamilia" class="dialogo">
+  <form id="formFamilia" method="dialog">
+    <h2>¡Paz y abundancia!</h2>
+    <label for="nombreFamilia">¿Cómo se llama tu familia?</label>
+    <input id="nombreFamilia" name="nombre" maxlength="40" required autocomplete="off">
+    <button type="submit" class="principal">Empezar a sembrar</button>
+  </form>
+</dialog>
+
+<script src="js/datos.js"></script>
+<script src="js/calculadora.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
