@@ -5,7 +5,7 @@ const Datos = (() => {
   const VERSION = 1;
   // migraciones[n] convierte datos de la versión n a la n+1, sin perder nada.
   const migraciones = {};
-  const vacio = () => ({ version: VERSION, familia: '', semanas: [], servicios: [], categorias: [],
+  const vacio = () => ({ version: VERSION, familia: '', flags: {}, semanas: [], servicios: [], categorias: [],
     movimientos: [], metas: [], deudas: [], cobros: [], racha: { dias: [], insignias: [] } });
 
   let memoria = null;
