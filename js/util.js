@@ -32,5 +32,7 @@
     }
     return caja;
   }
-  window.MiCosecha = { iso, hoy, L, num, id, fecha, h, espigas };
+  const semanaActual = d => d.semanas[d.semanas.length - 1];
+  const montoCat = (d, c) => c.tipo === 'porcentaje' ? (semanaActual(d) ? semanaActual(d).ingreso : 0) * c.valor / 100 : c.valor;
+  window.MiCosecha = { semanaActual, montoCat, iso, hoy, L, num, id, fecha, h, espigas };
 })();
