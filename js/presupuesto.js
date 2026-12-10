@@ -8,6 +8,7 @@
   const opciones = (lista, actual) => lista.map(([v, t]) => h('option', { value: v, selected: v === actual }, t));
 
   const variables = (d, sem) => sem ? d.movimientos.filter(m => m.tipo === 'ingreso' && m.fecha >= sem.inicio).reduce((t, m) => t + m.monto, 0) : 0;
+  const abonosMD = (d, sem) => sem ? [...d.metas, ...d.deudas].reduce((t, x) => t + x.abonos.filter(a => a.fecha >= sem.inicio).reduce((y, a) => y + a.monto, 0), 0) : 0;
   const abiertos = new Set(); // recuerda qué listas están desplegadas al volver a pintar
   const desplegable = (clave, titulo, ...hijos) => h('details', { open: abiertos.has(clave), ontoggle: e => { if (e.target.open) abiertos.add(clave); else abiertos.delete(clave); } }, h('summary', {}, titulo), ...hijos);
   const quitar = (etiqueta, fn) => h('button', { class: 'btn suave chico', 'aria-label': etiqueta, onclick: fn }, 'Quitar');
@@ -41,7 +42,7 @@
     return h('div', { class: 'tarjeta' }, h('h2', {}, 'Ingreso fijo semanal'),
       sem ? h('p', { class: 'nota' }, 'Tu semana empezó el ' + fecha(sem.inicio) + '.') : h('p', {}, 'Empieza registrando lo que cobraste esta semana. Todo lo demás se reparte a partir de ahí.'),
       dias > 8 ? h('p', { class: 'alerta' }, 'Han pasado ' + dias + ' días sin registrar tu ingreso. ¿Ya cobraste?') : null,
-      sem ? h('div', { class: 'rejilla' }, dato('Ingreso fijo', sem.ingreso), dato('Ingresos variables', variables(d, sem)), dato('Abonado a servicios', abServ), dato('Repartido', repartido), dato(libre < 0 ? 'Te pasaste por' : 'Sin asignar', Math.abs(libre), libre < 0)) : null,
+      sem ? h('div', { class: 'rejilla' }, dato('Ingreso fijo', sem.ingreso), dato('Ingresos variables', variables(d, sem)), dato('Abonado a servicios', abServ), dato('Abonado a metas y deudas', abonosMD(d, sem)), dato('Repartido', repartido), dato(libre < 0 ? 'Te pasaste por' : 'Sin asignar', Math.abs(libre), libre < 0)) : null,
       sem ? h('div', { class: 'fila' }, campo('Corregir el ingreso de esta semana', entrada('Corregir ingreso', sem.ingreso, e => guardar(() => { sem.ingreso = num(e.target.value); })))) : null,
       h('div', { class: 'fila' }, campo(sem ? 'Cobré de nuevo' : 'Ingreso de esta semana', nuevo),
         h('button', { class: 'btn', onclick: () => { const v = num(nuevo.value); if (v) guardar(() => d.semanas.push({ id: id(), inicio: hoy(), ingreso: v })); } }, sem ? 'Empezar semana nueva' : 'Empezar mi primera semana')),
@@ -97,7 +98,7 @@
     const abServ = sem ? d.servicios.reduce((t, s) => t + s.abonos.filter(a => a.fecha >= sem.inicio).reduce((x, a) => x + a.monto, 0), 0) : 0;
     const montoCat = c => c.tipo === 'porcentaje' ? ingreso * c.valor / 100 : c.valor;
     const repartido = d.categorias.reduce((t, c) => t + montoCat(c), 0);
-    raiz.replaceChildren(tarjetaIngreso(d, sem, abServ, repartido, ingreso + variables(d, sem) - abServ - repartido), tarjetaServicios(d),
+    raiz.replaceChildren(tarjetaIngreso(d, sem, abServ, repartido, ingreso + variables(d, sem) - abServ - abonosMD(d, sem) - repartido), tarjetaServicios(d),
       tarjetaGrupo(d, 'compras', 'Compras', 'Empieza en blanco. Crea tus categorías (comida, ropa, higiene...) y dales un porcentaje o una cantidad de tu ingreso semanal.', montoCat),
       tarjetaGrupo(d, 'fidelidad', 'Fidelidad y mayordomía', 'Empieza en blanco. Crea tus categorías (diezmos, ofrendas, ayuda...) y dales un porcentaje o una cantidad de tu ingreso semanal.', montoCat));
   }

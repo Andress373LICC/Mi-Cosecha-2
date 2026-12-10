@@ -32,7 +32,20 @@
     }
     return caja;
   }
+  const campo = (texto, input) => h('label', {}, texto, input);
+  const entrada = (etiqueta, valor, alCambiar, extra) => h('input', Object.assign({ type: 'number', min: '0', step: '0.01', value: valor || '', 'aria-label': etiqueta, onchange: alCambiar }, extra));
+  const abiertos = new Set(); // recuerda qué listas están desplegadas al volver a pintar
+  const desplegable = (clave, titulo, ...hijos) => h('details', { open: abiertos.has(clave), ontoggle: e => { if (e.target.open) abiertos.add(clave); else abiertos.delete(clave); } }, h('summary', {}, titulo), ...hijos);
+  function listaAbonos(item, guardar, etiqueta) {
+    return item.abonos.length ? desplegable(item.id, etiqueta + ' (' + item.abonos.length + ')', h('ul', { class: 'historial' },
+      item.abonos.map((a, i) => h('li', {}, fecha(a.fecha) + ': ' + L(a.monto), h('button', { class: 'btn suave chico', 'aria-label': 'Quitar ' + etiqueta.toLowerCase() + ' de ' + L(a.monto) + ' del ' + fecha(a.fecha),
+        onclick: () => guardar(() => { item.abonos.splice(i, 1); if (a.movId) { const d = Datos.leer(); d.movimientos = d.movimientos.filter(m => m.id !== a.movId); } }) }, 'Quitar'))).reverse())) : null;
+  }
+  function filaAbono(item, guardar, nombre, boton) {
+    const c = h('input', { type: 'number', min: '0', step: '0.01', placeholder: 'Monto', 'aria-label': boton + ' ' + nombre });
+    return h('div', { class: 'fila' }, h('label', {}, boton + ' hoy', c), h('button', { class: 'btn', onclick: () => { const v = num(c.value); if (v) guardar(() => item.abonos.push({ fecha: hoy(), monto: v })); } }, boton));
+  }
   const semanaActual = d => d.semanas[d.semanas.length - 1];
   const montoCat = (d, c) => c.tipo === 'porcentaje' ? (semanaActual(d) ? semanaActual(d).ingreso : 0) * c.valor / 100 : c.valor;
-  window.MiCosecha = { semanaActual, montoCat, iso, hoy, L, num, id, fecha, h, espigas };
+  window.MiCosecha = { campo, entrada, desplegable, listaAbonos, filaAbono, semanaActual, montoCat, iso, hoy, L, num, id, fecha, h, espigas };
 })();
