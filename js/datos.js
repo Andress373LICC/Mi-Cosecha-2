@@ -42,7 +42,8 @@ const Datos = (() => {
     catch (e) { return false; }
   }
 
-  function cambiar(fn) { const d = leer(); fn(d); guardar(); return d; }
+  let gancho = null; // función que se llama después de cada cambio (la usan las insignias)
+  function cambiar(fn) { const d = leer(); fn(d); if (gancho) gancho(d); guardar(); return d; }
 
   function borrarTodo() { memoria = vacio(); if (disponible) localStorage.removeItem(CLAVE); }
 
@@ -57,6 +58,6 @@ const Datos = (() => {
     return { ok: true };
   }
 
-  return { leer, cambiar, borrarTodo, exportar, importar, VERSION, get disponible() { return disponible; } };
+  return { set alCambiar(f) { gancho = f; }, leer, cambiar, borrarTodo, exportar, importar, VERSION, get disponible() { return disponible; } };
 })();
 if (typeof module !== 'undefined') module.exports = Datos;

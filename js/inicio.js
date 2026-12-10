@@ -103,7 +103,7 @@
     verso.replaceChildren('“' + v[0] + '”', h('cite', {}, v[1] + ' · Reina-Valera 1909'));
     const mes = hoy().slice(0, 7), sig = mes.slice(5) === '12' ? (+mes.slice(0, 4) + 1) + '-01' : mes.slice(0, 5) + String(+mes.slice(5) + 1).padStart(2, '0');
     const m = cifras(d, mes + '-01', sig + '-01');
-    caja.replaceChildren(tarjetaSalud(act, ant), avisos(d, sem),
+    caja.replaceChildren(tarjetaSalud(act, ant), window.MiCosecha.tarjetaRacha(d), avisos(d, sem),
       h('div', { class: 'tarjeta' }, h('h2', {}, '¿A dónde va mi dinero?'), act ? dona(act) : h('p', {}, 'Empieza tu semana en Presupuesto.')),
       h('div', { class: 'tarjeta' }, h('h2', {}, 'Siembra y cosecha'), barras(d)),
       resumenPresupuesto(d, sem), resumenMetasDeudas(d),

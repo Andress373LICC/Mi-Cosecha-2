@@ -103,3 +103,22 @@ summary{cursor:pointer;font-weight:700}
 [hidden]{display:none!important}
 /* Al cambiar de pestaña, el título no debe quedar tapado por la cabecera fija */
 .vista{scroll-margin-top:var(--alto-cab)}
+
+/* Etapa 6: guacamaya, celebraciones, racha e insignias */
+.btn-ayuda{margin-left:.6rem;flex:none;width:2.4rem;height:2.4rem;border:0;border-radius:50% 35% 50% 35%;background:var(--marino);color:#fff;font:700 1.2rem Lora,serif;cursor:pointer}
+.guia{position:fixed;left:1rem;bottom:1rem;z-index:30;display:flex;align-items:flex-end;gap:.5rem;max-width:min(27rem,calc(100vw - 2rem))}
+.guia .loro{width:5rem;flex:none;animation:flotar 3s ease-in-out infinite}
+.burbuja{background:var(--papel);border:2px solid #e3d3ad;border-radius:1.4rem 1.4rem 1.4rem .3rem;padding:.8rem 1rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.burbuja p{margin:0 0 .6rem}.burbuja .fila{margin:0}
+@keyframes flotar{50%{transform:translateY(-6px)}}
+.celebra{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.celebra .tarjeta{pointer-events:auto;position:absolute;left:50%;top:16%;transform:translateX(-50%);width:min(22rem,90vw);text-align:center;cursor:pointer;animation:salta .5s}
+.loro-g{width:6rem;margin:0 auto}
+@keyframes salta{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.confeti{position:absolute;top:-1.5rem;width:.6rem;height:1rem;border-radius:2px;animation:caer linear forwards}
+@keyframes caer{to{transform:translateY(110vh) rotate(720deg)}}
+.insignias{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem;margin-top:.8rem}
+.insignia{padding:.6rem;border-radius:1rem .3rem 1rem .3rem;background:#f3e8c9;text-align:center;font-size:.85rem;font-weight:700}
+.insignia span{display:block;font-size:1.8rem}.insignia small{display:block;font-weight:400}
+.insignia.falta{filter:grayscale(1) opacity(.5)}
+@media (max-width:760px){.guia{bottom:5.6rem}}
