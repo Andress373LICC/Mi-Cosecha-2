@@ -26,7 +26,7 @@
     return c;
   }
   const dato = (t, v, neg) => h('div', { class: 'dato' + (neg ? ' neg' : '') }, t, h('b', {}, L(v)));
-  const comparar = (txt, a, b) => b > 0 ? txt + ' ' + Math.round(Math.abs(a - b) / b * 100) + ' % ' + (a >= b ? 'más' : 'menos') + ' que la semana pasada (hasta ahora).' : null;
+  const comparar = (txt, a, b) => { if (!(b > 0)) return null; const p = Math.round(Math.abs(a - b) / b * 100); return p === 0 ? txt + ' lo mismo que la semana pasada (hasta ahora).' : txt + ' ' + p + ' % ' + (a >= b ? 'más' : 'menos') + ' que la semana pasada (hasta ahora).'; };
 
   function tarjetaSalud(act, ant) {
     if (!act) return h('div', { class: 'tarjeta ancho' }, h('h2', {}, 'Tu salud financiera'), h('p', {}, 'Registra tu ingreso fijo en Presupuesto para empezar tu primera semana.'));

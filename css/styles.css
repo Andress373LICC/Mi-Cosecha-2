@@ -98,3 +98,8 @@ summary{cursor:pointer;font-weight:700}
 .avisos{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .avisos li{padding:.6rem .9rem;border-radius:1rem .3rem 1rem .3rem}
 .avisos .alerta{display:block;background:#fbe3a8}.avisos .fiesta{background:#d9ecd0}
+
+/* Lo que está oculto no debe verse (antes los avisos vacíos aparecían como burbujas amarillas) */
+[hidden]{display:none!important}
+/* Al cambiar de pestaña, el título no debe quedar tapado por la cabecera fija */
+.vista{scroll-margin-top:var(--alto-cab)}

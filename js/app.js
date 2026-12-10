@@ -9,6 +9,7 @@
     vistas.forEach(v => { v.hidden = v.id !== actual; });
     enlaces.forEach(a => a.classList.toggle('activa', a.dataset.tab === actual));
     enlaces.forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === actual));
+    window.scrollTo(0, 0); // cada pestaña empieza desde arriba
   }
 
   function pintarSaludo() {
