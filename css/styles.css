@@ -84,3 +84,17 @@ input,select{font:inherit;padding:.5rem .6rem;border:2px solid #e3d3ad;border-ra
 summary{cursor:pointer;font-weight:700}
 .pie{padding:1.2rem 1rem 5rem;text-align:center}
 .mas{color:var(--verde)}.menos{color:var(--ladrillo)}
+
+.versiculo{margin:.4rem 0 0;padding:.8rem 1rem;border-left:6px solid var(--dorado);background:#f6efdd;border-radius:.3rem 1.2rem 1.2rem .3rem;font:italic 600 1.1rem/1.5 Lora,Georgia,serif}
+.versiculo cite{display:block;margin-top:.3rem;font:700 .85rem Nunito,sans-serif;font-style:normal;color:var(--ladrillo)}
+#inicio .paisaje-tarjeta{margin-bottom:1.2rem}
+#inicioContenido{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem}
+#inicioContenido .tarjeta{margin:0}.ancho{grid-column:1/-1}
+.dona-caja{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.dona{width:10.5rem;height:10.5rem}
+.leyenda{list-style:none;margin:0;padding:0}.leyenda li{display:flex;gap:.5rem;align-items:center;padding:.15rem 0}
+.punto{width:.9rem;height:.9rem;border-radius:50% 20% 50% 20%;flex:none}
+.barras{width:100%;max-width:26rem;height:auto}
+.avisos{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.avisos li{padding:.6rem .9rem;border-radius:1rem .3rem 1rem .3rem}
+.avisos .alerta{display:block;background:#fbe3a8}.avisos .fiesta{background:#d9ecd0}

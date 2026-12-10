@@ -41,9 +41,9 @@
       item.abonos.map((a, i) => h('li', {}, fecha(a.fecha) + ': ' + L(a.monto), h('button', { class: 'btn suave chico', 'aria-label': 'Quitar ' + etiqueta.toLowerCase() + ' de ' + L(a.monto) + ' del ' + fecha(a.fecha),
         onclick: () => guardar(() => { item.abonos.splice(i, 1); if (a.movId) { const d = Datos.leer(); d.movimientos = d.movimientos.filter(m => m.id !== a.movId); } }) }, 'Quitar'))).reverse())) : null;
   }
-  function filaAbono(item, guardar, nombre, boton) {
+  function filaAbono(item, guardar, nombre, boton, alRegistrar) {
     const c = h('input', { type: 'number', min: '0', step: '0.01', placeholder: 'Monto', 'aria-label': boton + ' ' + nombre });
-    return h('div', { class: 'fila' }, h('label', {}, boton + ' hoy', c), h('button', { class: 'btn', onclick: () => { const v = num(c.value); if (v) guardar(() => item.abonos.push({ fecha: hoy(), monto: v })); } }, boton));
+    return h('div', { class: 'fila' }, h('label', {}, boton + ' hoy', c), h('button', { class: 'btn', onclick: () => { const v = num(c.value); if (v) guardar(() => { const a = { fecha: hoy(), monto: v }; item.abonos.push(a); if (alRegistrar) alRegistrar(a); }); } }, boton));
   }
   const semanaActual = d => d.semanas[d.semanas.length - 1];
   const montoCat = (d, c) => c.tipo === 'porcentaje' ? (semanaActual(d) ? semanaActual(d).ingreso : 0) * c.valor / 100 : c.valor;

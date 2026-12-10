@@ -70,7 +70,7 @@
         const c = d.categorias.find(x => x.id === m.categoriaId), ing = m.tipo === 'ingreso';
         return h('li', {}, fecha(m.fecha), h('b', { class: ing ? 'mas' : 'menos' }, (ing ? '+ ' : '− ') + L(m.monto)),
           [m.descripcion, etiquetaDestino(d, m, c)].filter(Boolean).join(' · '),
-          h('button', { class: 'btn suave chico', 'aria-label': 'Quitar el movimiento de ' + L(m.monto) + ' del ' + fecha(m.fecha), onclick: () => guardar(() => { d.movimientos = d.movimientos.filter(x => x !== m); [...d.metas, ...d.deudas].forEach(x => { x.abonos = x.abonos.filter(a => a.movId !== m.id); }); }) }, 'Quitar'));
+          h('button', { class: 'btn suave chico', 'aria-label': 'Quitar el movimiento de ' + L(m.monto) + ' del ' + fecha(m.fecha), onclick: () => guardar(() => { d.movimientos = d.movimientos.filter(x => x !== m); [...d.metas, ...d.deudas, ...d.cobros].forEach(x => { x.abonos = x.abonos.filter(a => a.movId !== m.id); }); }) }, 'Quitar'));
       })),
       orden.length > limite ? h('button', { class: 'btn suave', onclick: () => { limite += 40; pintar(); } }, 'Mostrar más') : null);
   }

@@ -66,7 +66,10 @@
     return h('div', { class: 'tarjeta' }, h('h2', {}, 'Quienes me deben'), h('p', { class: 'nota' }, 'De quien más te debe a quien menos.'),
       lista.length ? lista.map(c => h('div', { class: 'servicio' }, h('h3', {}, c.persona), espigas(c.monto > 0 ? Math.min(abonado(c) / c.monto, 1) : 0),
         h('p', {}, 'Te debe ' + L(pend(c)) + ' de ' + L(c.monto) + '.'), pend(c) === 0 ? h('p', { class: 'alerta' }, '¡Ya te pagó todo!') : null,
-        filaAbono(c, guardar, c.persona, 'Recibí'), listaAbonos(c, guardar, 'Cobros'),
+        filaAbono(c, guardar, c.persona, 'Recibí', a => { // lo que te pagan cuenta como ingreso variable
+          const mov = { id: id(), fecha: a.fecha, tipo: 'ingreso', monto: a.monto, descripcion: 'Cobro de ' + c.persona, categoriaId: null, cobroId: c.id };
+          a.movId = mov.id; d.movimientos.push(mov);
+        }), listaAbonos(c, guardar, 'Cobros'),
         h('button', { class: 'btn suave chico', onclick: () => { if (confirm('¿Quitar a ' + c.persona + '?')) guardar(() => { d.cobros = d.cobros.filter(x => x !== c); }); } }, 'Quitar'))) : h('p', {}, 'Nadie te debe por ahora.'),
       h('div', { class: 'fila' }, campo('Persona', persona), campo('Monto', monto), h('button', { class: 'btn', onclick: () => {
         const n = persona.value.trim(), v = num(monto.value);
